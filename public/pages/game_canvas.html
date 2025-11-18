@@ -35,8 +35,9 @@
 
         .hud-top {
             display: flex;
-            justify-content: space-between;
+            justify-content: flex-end; /* mover HUD a la derecha */
             align-items: flex-start;
+            gap: clamp(12px, 2vw, 24px); /* más separación entre cajas */
             padding: 1rem;
             background: linear-gradient(180deg, rgba(10, 10, 26, 0.8) 0%, transparent 100%);
         }
@@ -320,8 +321,9 @@
         /* Enemy Counter HUD */
         .enemy-counter {
             position: fixed;
-            top: 5rem;
-            left: 1rem;
+            top: 6.5rem; /* un poco más abajo para separarlo */
+            right: 1rem; /* mover a la derecha */
+            left: auto;
             z-index: 100;
             pointer-events: none;
         }
@@ -351,17 +353,54 @@
             }
 
             .audio-control {
-                bottom: 6rem;
+                top: 0.75rem;
+                left: 0.75rem;
+                right: auto;
+                bottom: auto;
+                z-index: 150;
             }
 
             .enemy-counter {
-                top: 4rem;
-                left: 0.5rem;
+                top: 5rem; /* más separación en móvil */
+                right: 0.5rem; /* mantener a la derecha en móvil */
+                left: auto;
             }
 
             .enemy-counter .hud-element {
                 padding: 0.4rem 0.6rem;
                 font-size: 0.9rem;
+            }
+
+            /* D-pad to the right on mobile */
+            .dpad-container {
+                left: auto;
+                right: 1.25rem;
+                bottom: 1.25rem;
+                width: 150px;   /* bigger pad */
+                height: 150px;  /* bigger pad */
+            }
+
+            /* Bigger D-pad buttons on mobile */
+            .dpad-btn {
+                width: 48px;
+                height: 48px;
+                font-size: 20px;
+            }
+
+            .dpad-center {
+                width: 48px;
+                height: 48px;
+            }
+
+            /* Fire button bottom-left on mobile */
+            .fire-container {
+                left: 1rem;
+                right: auto;
+                bottom: 1rem;
+                transform: none;
+                width: 96px;    /* larger fire button */
+                height: 96px;
+                z-index: 120;
             }
         }
 
@@ -376,12 +415,12 @@
 
             .dpad-container,
             .fire-container {
-                bottom: 1rem;
+                bottom: 0.75rem; /* un poco más arriba para dar espacio */
             }
 
             .dpad-container {
-                width: 100px;
-                height: 100px;
+                width: 120px; /* slightly larger in low-height landscape */
+                height: 120px;
             }
 
             .dpad-btn {
@@ -396,12 +435,18 @@
             }
 
             .fire-container {
-                width: 60px;
-                height: 60px;
+                width: 64px;
+                height: 64px;
+                left: 0.75rem;
+                right: auto;
+                bottom: 0.75rem;
+                transform: none;
             }
 
             .enemy-counter {
-                top: 3rem;
+                top: 4rem; /* más separación en pantallas bajas */
+                right: 0.5rem; /* a la derecha en pantallas bajas */
+                left: auto;
             }
         }
     </style>

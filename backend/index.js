@@ -5,14 +5,27 @@ const cors = require('cors');
 require('dotenv').config();
 
 const app = express();
+// More flexible CORS: allow local dev, your domains, and onrender.com hosts
+const allowedOrigins = new Set([
+  'https://www.bometgame.fun',
+  'https://bometgame.fun',
+  'http://localhost:3000',
+  'http://localhost:5500',
+  'http://127.0.0.1:5500'
+]);
 app.use(cors({
-  origin: [
-    'https://www.bometgame.fun',
-    'https://bometgame.fun',
-    'http://localhost:3000',
-    'http://localhost:5500',
-    'http://127.0.0.1:5500'
-  ],
+  origin: (origin, callback) => {
+    // Allow non-browser requests (e.g., curl) with no origin
+    if (!origin) return callback(null, true);
+    try {
+      const url = new URL(origin);
+      const host = url.hostname;
+      if (allowedOrigins.has(origin) || /\.onrender\.com$/i.test(host)) {
+        return callback(null, true);
+      }
+    } catch (_) {}
+    return callback(null, false);
+  },
   credentials: true
 }));
 app.use(express.json());
